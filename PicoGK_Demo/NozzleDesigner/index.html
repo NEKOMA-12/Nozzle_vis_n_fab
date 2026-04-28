@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nozzle Designer</title>
+    <meta name="description" content="Parametric rocket nozzle designer with real-time 3D visualization">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header id="app-header">
+        <div class="header-left">
+            <span class="logo">🚀</span>
+            <h1>NOZZLE DESIGNER</h1>
+            <span class="version">v1.0</span>
+        </div>
+        <div class="header-right">
+            <button id="btn-half-section" class="header-btn active" title="Half section view">✂ Section</button>
+            <button id="btn-wireframe" class="header-btn" title="Toggle wireframe">◇ Wire</button>
+            <button id="btn-export" class="header-btn primary" title="Export STL">⬇ Export STL</button>
+        </div>
+    </header>
+
+    <main id="app-main">
+        <!-- Left Sidebar -->
+        <aside id="sidebar">
+            <!-- Nozzle Type Selector -->
+            <div class="panel" id="panel-type">
+                <label class="panel-label">NOZZLE TYPE</label>
+                <select id="nozzle-type">
+                    <option value="conical">Conical</option>
+                    <option value="bell" selected>Bell (Rao Parabolic)</option>
+                    <option value="dual-bell">Dual-Bell</option>
+                    <option value="aerospike">Aerospike</option>
+                    <option value="mln">Minimum Length (MOC)</option>
+                </select>
+            </div>
+
+            <!-- Dynamic Parameters -->
+            <div class="panel" id="panel-params">
+                <label class="panel-label">GEOMETRY</label>
+                <div id="params-container"></div>
+            </div>
+
+            <!-- Structure Parameters -->
+            <div class="panel" id="panel-structure">
+                <label class="panel-label">STRUCTURE</label>
+                <div id="structure-container"></div>
+            </div>
+
+            <!-- Resolution -->
+            <div class="panel" id="panel-resolution">
+                <label class="panel-label">RESOLUTION</label>
+                <div id="resolution-container"></div>
+            </div>
+        </aside>
+
+        <!-- Right Content -->
+        <section id="content">
+            <!-- 3D Viewport -->
+            <div id="viewport-3d">
+                <canvas id="canvas-3d"></canvas>
+                <div id="viewport-overlay">
+                    <span class="hint">Drag to orbit · Scroll to zoom</span>
+                </div>
+            </div>
+
+            <!-- Bottom Panel -->
+            <div id="bottom-panel">
+                <!-- 2D Profile -->
+                <div id="viewport-2d">
+                    <canvas id="canvas-2d"></canvas>
+                </div>
+
+                <!-- Properties -->
+                <div id="panel-properties">
+                    <label class="panel-label">COMPUTED PROPERTIES</label>
+                    <div class="props-grid" id="props-grid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.168.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
